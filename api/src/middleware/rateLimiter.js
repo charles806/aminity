@@ -54,3 +54,19 @@ export function otpRateLimiter() {
     }
   };
 }
+
+export function messageRateLimiter() {
+  return async function (req, res, next) {
+    try {
+      const key = `chat:rate:${req.user.id}`;
+      const { allowed, ttl } = await checkRateLimit(key, 20, 10);
+      if (!allowed) {
+        res.set('Retry-After', String(ttl));
+        throw new ApiError(429, `Too many messages. Try again in ${ttl} seconds.`);
+      }
+      next();
+    } catch (err) {
+      next(err);
+    }
+  };
+}

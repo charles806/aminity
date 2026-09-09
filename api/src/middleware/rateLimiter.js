@@ -70,3 +70,19 @@ export function messageRateLimiter() {
     }
   };
 }
+
+export function postRateLimiter() {
+  return async function (req, res, next) {
+    try {
+      const key = `post:rate:${req.user.id}`;
+      const { allowed, ttl } = await checkRateLimit(key, 30, 900);
+      if (!allowed) {
+        res.set('Retry-After', String(ttl));
+        throw new ApiError(429, `Too many requests. Try again in ${ttl} seconds.`);
+      }
+      next();
+    } catch (err) {
+      next(err);
+    }
+  };
+}

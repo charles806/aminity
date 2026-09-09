@@ -11,6 +11,7 @@ const envSchema = z.object({
   JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
   OTP_EXPIRY_SECONDS: z.coerce.number().default(300),
+  CALL_RING_TIMEOUT_MS: z.coerce.number().default(30000),
 
   CLOUDINARY_CLOUD_NAME: z.string(),
   CLOUDINARY_API_KEY: z.string(),

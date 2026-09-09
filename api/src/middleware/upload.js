@@ -27,3 +27,12 @@ export const uploadCover = multer({
   limits: { fileSize: COVER_MAX_SIZE },
   fileFilter: fileFilter(ALLOWED_TYPES),
 });
+
+const POST_MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'video/mp4', 'video/quicktime', 'video/x-msvideo'];
+const POST_MEDIA_MAX_SIZE = 100 * 1024 * 1024;
+
+export const uploadPostMedia = multer({
+  storage,
+  limits: { fileSize: POST_MEDIA_MAX_SIZE },
+  fileFilter: fileFilter(POST_MEDIA_TYPES),
+});
